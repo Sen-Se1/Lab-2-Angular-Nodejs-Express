@@ -1,0 +1,64 @@
+<div class="row mb-3 align-items-center">
+  <div class="col-12">
+    <button
+      class="btn btn-success me-2"
+      (click)="onSwitchAllOn()"
+      [disabled]="loading || allOn"
+    >
+      Allumer tout
+    </button>
+    <button
+      class="btn btn-danger"
+      (click)="onSwitchAllOff()"
+      [disabled]="loading || allOff"
+    >
+      Éteindre tout
+    </button>
+
+    <div *ngIf="loading" class="spinner-border text-primary ms-3" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-3">
+  <div class="col-6" *ngFor="let app of appareils; let i = index">
+    <div class="card mb-3 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">{{ app.name }}</h5>
+        <p class="card-text">
+          <span
+            [ngClass]="{
+              'text-success': app.status === 'Allumé',
+              'text-danger': app.status === 'Eteint'
+            }"
+          >
+            {{ app.status }}
+          </span>
+        </p>
+
+        <button
+          class="btn btn-sm btn-success me-1"
+          (click)="onSwitchOneOn(i)"
+          [disabled]="loading || app.status === 'Allumé'"
+        >
+          Allumer
+        </button>
+
+        <button
+          class="btn btn-sm btn-danger me-1"
+          (click)="onSwitchOneOff(i)"
+          [disabled]="loading || app.status === 'Eteint'"
+        >
+          Éteindre
+        </button>
+
+        <a
+          [routerLink]="['/appareils', app._id]"
+          class="btn btn-outline-primary btn-sm"
+          >Détail</a
+        >
+      </div>
+    </div>
+  </div>
+</div>

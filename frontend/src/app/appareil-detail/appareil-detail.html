@@ -1,0 +1,13 @@
+<div *ngIf="appareil" class="card p-3 shadow-sm border-0 rounded-3 w-50 mx-auto mt-4 text-center">
+  <h5 class="mb-2 text-primary">{{ appareil.name }}</h5>
+  <span
+    class="badge"
+    [ngClass]="{
+      'bg-success': appareil.status === 'Allumé',
+      'bg-danger': appareil.status === 'Eteint',
+      'bg-secondary': appareil.status !== 'Allumé' && appareil.status !== 'Eteint'
+    }"
+  >
+    {{ appareil.status }}
+  </span>
+</div>

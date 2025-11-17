@@ -1,0 +1,10 @@
+services:
+  app:
+    build: ./frontend/backend
+    image: angular_node_app:1.0
+    container_name: angular_node_app
+    ports:
+      - "3001:3001"
+    environment:
+      MONGO_URI: "mongodb://host.docker.internal:27017/appareilDB"
+      PORT: 3001

@@ -1,0 +1,12 @@
+.spinner-border {
+  width: 1.5rem;
+  height: 1.5rem;
+  vertical-align: middle;
+}
+.card {
+  transition: all 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
